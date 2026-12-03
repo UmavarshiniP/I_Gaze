@@ -54,14 +54,14 @@ Unlike conventional commercial eye-tracking systems that demand specialized, cos
 
 ```mermaid
 flowchart LR
-    A[Webcam Feed\n640x480 @ 30fps] --> B[MediaPipe FaceMesh\n478 3D Landmarks]
-    B --> C[Feature Extractor\n14 Normalized Metrics]
-    C --> D[Ridge Regression Engine\nLinear / Quadratic LOOCV]
-    D --> E[Screen Coordinates\nNormalized [0, 1] Viewport]
-    E --> F[One Euro Filter\nAdaptive Jitter Damping]
-    F --> G[Hit-Testing & Hysteresis\nKey Boundary Checks]
-    G --> H[Dwell State Machine\n1.0s Dwell + Lockout]
-    H --> I[Typed Output / TTS / Alert]
+    A["Webcam Feed\n640x480 @ 30fps"] --> B["MediaPipe FaceMesh\n478 3D Landmarks"]
+    B --> C["Feature Extractor\n14 Normalized Metrics"]
+    C --> D["Ridge Regression Engine\nLinear / Quadratic LOOCV"]
+    D --> E["Screen Coordinates\nNormalized [0, 1] Viewport"]
+    E --> F["One Euro Filter\nAdaptive Jitter Damping"]
+    F --> G["Hit-Testing & Hysteresis\nKey Boundary Checks"]
+    G --> H["Dwell State Machine\n1.0s Dwell + Lockout"]
+    H --> I["Typed Output / TTS / Alert"]
 ```
 
 ### The 6-Stage Gaze Pipeline
