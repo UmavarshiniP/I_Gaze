@@ -1,0 +1,620 @@
+/* ==========================================================================
+   I-GAZE — CALIBRATION INSTRUCTIONS (BEFORE CALIBRATING)
+   Screen: ScreenCheck.css
+   Style: Matches the reference design with optical accelerator background,
+          glowing cyan/violet glassmorphic cards, custom icon tiles, and gradient buttons.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+/* ---------- Page Layout Container ---------- */
+.screen-check-page {
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --color-cyan: #50eaff;
+  --color-electric-blue: #398cff;
+  --color-violet: #a56bff;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(14px, 2.5vh, 26px) clamp(20px, 3.5vw, 40px);
+  color: #ffffff;
+  background-color: #000000;
+  background-image: 
+    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 65%, transparent 100%),
+    url('../assets/calibrate.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.screen-check-page *,
+.screen-check-page *::before,
+.screen-check-page *::after {
+  box-sizing: border-box;
+}
+
+/* 1250px max width inner container */
+.screen-check__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   TOP BAR (Back Button + Stepper)
+   ========================================================================== */
+.screen-check__top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* Top Back Button */
+.screen-check__back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(12, 17, 30, 0.85);
+  border: 1px solid rgba(80, 234, 255, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.screen-check__back-top:hover {
+  transform: translateY(-2px);
+  border-color: rgba(80, 234, 255, 0.6);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 14px rgba(80, 234, 255, 0.25);
+}
+
+.screen-check__back-top svg {
+  color: #50eaff;
+  transition: transform 0.2s ease;
+}
+
+.screen-check__back-top:hover svg {
+  transform: translateX(-2px);
+}
+
+/* Progress Stepper */
+.screen-check__stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.screen-check__step {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(71, 85, 105, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.screen-check__step--active {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #a56bff, #50eaff);
+  border: none;
+  box-shadow: 0 0 12px rgba(80, 234, 255, 0.8), 0 0 20px rgba(165, 107, 255, 0.6);
+}
+
+.screen-check__step-line {
+  width: 26px;
+  height: 2px;
+  background: rgba(71, 85, 105, 0.45);
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   HEADING & SUBTITLE
+   ========================================================================== */
+.screen-check__header {
+  margin-bottom: 14px;
+}
+
+.screen-check__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 3.5vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.screen-check__title-gradient {
+  background: linear-gradient(135deg, #c084fc 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.35));
+}
+
+.screen-check__subtitle {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   CARDS COMMON DESIGN (Full width, 20px radius, cyan-to-violet border)
+   ========================================================================== */
+.screen-check__card {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background: 
+    linear-gradient(145deg, rgba(12, 17, 30, 0.88) 0%, rgba(7, 10, 18, 0.95) 100%) padding-box,
+    linear-gradient(135deg, rgba(80, 234, 255, 0.65) 0%, rgba(57, 140, 255, 0.35) 45%, rgba(165, 107, 255, 0.6) 100%) border-box;
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(57, 140, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 22px 28px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.screen-check__card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 38px rgba(80, 234, 255, 0.22),
+    0 0 45px rgba(165, 107, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.screen-check__card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   ICON TILE (Left Column)
+   ========================================================================== */
+.screen-check__icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(22, 28, 48, 0.9), rgba(12, 16, 28, 0.95));
+  border: 1px solid rgba(165, 107, 255, 0.45);
+  color: #50eaff;
+  box-shadow: 0 0 18px rgba(165, 107, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.screen-check__icon-tile svg {
+  color: #50eaff;
+  filter: drop-shadow(0 0 6px rgba(80, 234, 255, 0.6));
+}
+
+/* ==========================================================================
+   CONTENT COLUMN (Center-Left)
+   ========================================================================== */
+.screen-check__content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.screen-check__card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.screen-check__card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Status Badge: OFF / ON */
+.screen-check__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.screen-check__badge--off {
+  background: rgba(28, 20, 8, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+
+.screen-check__badge--on {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #34d399;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+}
+
+.screen-check__desc {
+  margin: 0 0 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Bullet Instructions */
+.screen-check__list {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.screen-check__list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.screen-check__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Keyboard Keys Badge */
+.screen-check-page kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgba(22, 28, 48, 0.9);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0 2px;
+}
+
+/* Enter Full Screen Button */
+.screen-check__btn-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: 
+    linear-gradient(135deg, rgba(14, 20, 38, 0.95), rgba(8, 12, 24, 0.98)) padding-box,
+    linear-gradient(135deg, #a855f7 0%, #38bdf8 100%) border-box;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    0 0 18px rgba(80, 234, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  margin-bottom: 10px;
+}
+
+.screen-check__btn-fullscreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(80, 234, 255, 0.6),
+    0 0 35px rgba(165, 107, 255, 0.35);
+}
+
+.screen-check__btn-fullscreen svg {
+  color: #50eaff;
+}
+
+/* Telemetry Area Label */
+.screen-check__telemetry {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   DECORATIVE ILLUSTRATIONS (Right Column)
+   ========================================================================== */
+.screen-check__illustration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0 20px 20px 0;
+  z-index: 1;
+}
+
+.screen-check__illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  mix-blend-mode: screen;
+  display: block;
+  mask-image: linear-gradient(to right, transparent 0%, transparent 8%, rgba(0, 0, 0, 0.6) 24%, #000000 48%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 8%, rgba(0, 0, 0, 0.6) 24%, #000000 48%);
+  transition: transform 0.4s ease;
+}
+
+.screen-check__illustration--posture img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.screen-check__card:hover .screen-check__illustration img {
+  transform: scale(1.02);
+}
+
+/* Card Heights on Desktop */
+.screen-check__card--fullscreen {
+  min-height: 285px;
+}
+
+.screen-check__card--posture {
+  min-height: 195px;
+}
+
+/* ==========================================================================
+   BOTTOM ACTION BAR (Right Aligned)
+   ========================================================================== */
+.screen-check__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+/* Bottom Back Button */
+.screen-check__btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  font-family: var(--font-main);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(12, 17, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.screen-check__btn-back:hover {
+  transform: translateY(-2px);
+  border-color: rgba(80, 234, 255, 0.5);
+  background: rgba(20, 28, 48, 0.95);
+}
+
+/* Bottom Continue Button */
+.screen-check__btn-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 26px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6 0%, #2563eb 55%, #06b6d4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 
+    0 4px 18px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(59, 130, 246, 0.5),
+    0 0 35px rgba(139, 92, 246, 0.35);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.screen-check__btn-continue:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.7),
+    0 0 35px rgba(59, 130, 246, 0.75),
+    0 0 45px rgba(139, 92, 246, 0.5);
+}
+
+.screen-check__btn-continue svg {
+  transition: transform 0.2s ease;
+}
+
+.screen-check__btn-continue:hover svg {
+  transform: translateX(3px);
+}
+
+.screen-check__btn-back:active,
+.screen-check__btn-continue:active,
+.screen-check__btn-fullscreen:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Notice banners */
+.screen-check-page .notice {
+  margin: 12px 0 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.screen-check-page .notice--warn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fef08a;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Adaptive Heights & Widths)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .screen-check__inner {
+    max-width: 100%;
+  }
+
+  .screen-check__content {
+    max-width: 520px;
+  }
+
+  .screen-check__illustration {
+    width: 40%;
+  }
+}
+
+@media (max-width: 768px) {
+  .screen-check-page {
+    padding: 24px 18px 36px;
+    justify-content: flex-start;
+  }
+
+  .screen-check__top-bar {
+    margin-bottom: 16px;
+  }
+
+  .screen-check__title {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+
+  .screen-check__card {
+    padding: 20px 18px;
+    min-height: auto !important;
+  }
+
+  .screen-check__card-body {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .screen-check__content {
+    max-width: 100%;
+  }
+
+  .screen-check__illustration {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 170px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .screen-check__illustration img {
+    object-position: center;
+    mask-image: none;
+    -webkit-mask-image: none;
+    opacity: 0.65;
+  }
+
+  .screen-check__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .screen-check__btn-back,
+  .screen-check__btn-continue {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced Motion Preference Support */
+@media (prefers-reduced-motion: reduce) {
+  .screen-check-page *,
+  .screen-check-page *::before,
+  .screen-check-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

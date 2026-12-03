@@ -1,0 +1,308 @@
+/* ==========================================================================
+   I-GAZE — DEMO SCREEN RESPONSIVE STYLES
+   File: Demo.css
+   Style: Makes the camera thumbnail, toolbar status/buttons, and the
+          settings menu modal fully responsive across all desktop,
+          tablet, and mobile screen sizes without overflowing.
+   ========================================================================== */
+
+/* ---------- Camera & Toolbar Responsiveness ---------- */
+.stage.demo .demo-toolbar {
+  z-index: 25;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.8vw, 12px);
+  padding: clamp(4px, 0.6vw, 8px);
+  background: rgba(14, 20, 36, 0.9);
+  border: 1px solid rgba(80, 234, 255, 0.32);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.stage.demo .demo-toolbar:hover {
+  border-color: rgba(80, 234, 255, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 14px rgba(80, 234, 255, 0.18);
+}
+
+.stage.demo .demo-toolbar .camera--thumb {
+  flex-shrink: 0;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  width: auto;
+  min-width: 44px;
+  max-width: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(80, 234, 255, 0.28);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  background: #000000;
+  transform: scaleX(-1);
+}
+
+.stage.demo .demo-toolbar__status {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+}
+
+.stage.demo .demo-toolbar__status .pill {
+  font-size: clamp(9.5px, 0.85vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.stage.demo .demo-toolbar__buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.stage.demo .demo-toolbar__buttons .btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 26px;
+  height: clamp(26px, 3.2vh, 32px);
+  padding: 2px 8px;
+  font-size: clamp(10.5px, 0.9vw, 12.5px);
+  font-weight: 600;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 6px;
+  background: rgba(22, 28, 48, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.stage.demo .demo-toolbar__buttons .btn:hover {
+  border-color: rgba(80, 234, 255, 0.6);
+  background: rgba(30, 40, 68, 0.95);
+  transform: translateY(-1px);
+}
+
+/* ---------- Responsive Breakpoints for Toolbar & Camera ---------- */
+@media (max-width: 1024px) {
+  .stage.demo .demo-toolbar {
+    left: auto !important;
+    right: 2% !important;
+    width: auto !important;
+    min-width: 180px !important;
+    max-width: 34vw !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .stage.demo .demo-toolbar {
+    left: auto !important;
+    right: 2% !important;
+    width: auto !important;
+    min-width: 160px !important;
+    max-width: 44vw !important;
+    padding: 4px !important;
+    gap: 6px !important;
+  }
+
+  .stage.demo .demo-toolbar .camera--thumb {
+    min-width: 40px !important;
+    max-width: 75px !important;
+    border-radius: 6px !important;
+  }
+
+  .stage.demo .demo-toolbar__buttons {
+    gap: 3px !important;
+  }
+
+  .stage.demo .demo-toolbar__buttons .btn {
+    padding: 2px 5px !important;
+    font-size: 10px !important;
+    min-height: 24px !important;
+    height: 24px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage.demo .demo-toolbar {
+    left: auto !important;
+    right: 1.5% !important;
+    min-width: 135px !important;
+    max-width: 48vw !important;
+    gap: 4px !important;
+    padding: 3px !important;
+  }
+
+  .stage.demo .demo-toolbar .camera--thumb {
+    min-width: 36px !important;
+    max-width: 55px !important;
+  }
+
+  .stage.demo .demo-toolbar__status .pill {
+    font-size: 9px !important;
+    padding: 1px 4px !important;
+  }
+}
+
+/* Landscape / height-constrained mobile and laptop screens */
+@media (max-height: 600px) {
+  .stage.demo .demo-toolbar {
+    top: 1.5% !important;
+    height: auto !important;
+    min-height: 46px !important;
+    max-height: 68px !important;
+  }
+
+  .stage.demo .demo-toolbar .camera--thumb {
+    max-height: 54px !important;
+  }
+
+  .stage.demo .demo-toolbar__status {
+    gap: 2px !important;
+  }
+
+  .stage.demo .demo-toolbar__buttons .btn {
+    min-height: 22px !important;
+    height: 22px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* ---------- Settings Menu Modal Dialog Responsiveness ---------- */
+.stage.demo .dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 36px) !important;
+  max-height: calc(100dvh - 36px) !important;
+  overflow-y: auto !important;
+  padding: clamp(16px, 3vw, 28px) !important;
+  border-radius: 18px !important;
+  background: rgba(12, 17, 32, 0.96) !important;
+  border: 1px solid rgba(80, 234, 255, 0.35) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), 0 0 30px rgba(80, 234, 255, 0.16) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+.stage.demo .dialog .dialog__title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stage.demo .dialog .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+}
+
+.stage.demo .dialog .field legend {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+.stage.demo .dialog .field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #cbd5e1;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.stage.demo .dialog .segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stage.demo .dialog .segmented .btn {
+  flex: 1 1 auto;
+  min-width: 58px;
+  min-height: 32px;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.stage.demo .dialog .toolbar-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+}
+
+.stage.demo .dialog .toolbar-row .btn {
+  flex: 1 1 calc(50% - 8px);
+  min-width: 140px;
+  height: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  border-radius: 8px;
+  background: rgba(22, 28, 48, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.stage.demo .dialog .toolbar-row .btn:hover {
+  border-color: rgba(80, 234, 255, 0.55);
+  background: rgba(30, 40, 68, 0.95);
+}
+
+.stage.demo .dialog .toolbar-row--end {
+  justify-content: flex-end !important;
+  margin-top: 18px !important;
+}
+
+.stage.demo .dialog .toolbar-row--end .btn {
+  flex: 0 0 auto !important;
+  min-width: 110px !important;
+  min-height: 38px !important;
+  padding: 0 24px !important;
+}
+
+@media (max-width: 580px) {
+  .stage.demo .dialog {
+    padding: 16px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .stage.demo .dialog .toolbar-row .btn {
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+    font-size: 12px !important;
+  }
+
+  .stage.demo .dialog .toolbar-row--end .btn {
+    width: 100% !important;
+  }
+}

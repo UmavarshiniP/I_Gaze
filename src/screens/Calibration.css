@@ -1,0 +1,842 @@
+/* =========================================================
+   I-GAZE — CALIBRATION INTERFACE
+   Pure black • Premium AI aesthetic • Animated camera glow
+   CSS only — existing React logic remains unchanged
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ---------- Global calibration stage ---------- */
+
+.stage.calibration {
+    --bg: #000000;
+    --panel: #0a0a0c;
+    --panel-raised: #101014;
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f6f7fb;
+    --muted: #92939f;
+    --cyan: #53eaff;
+    --purple: #9d83ff;
+    --green: #63edbd;
+    --red: #ff657e;
+
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.stage.calibration *,
+.stage.calibration *::before,
+.stage.calibration *::after {
+    box-sizing: border-box;
+}
+
+.stage.calibration button,
+.stage.calibration input {
+    font: inherit;
+}
+
+.stage.calibration button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.stage.calibration button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* Subtle futuristic background */
+
+.stage.calibration::before {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 48%,
+            rgba(18, 27, 42, 0.25) 0%,
+            transparent 57%),
+        #000;
+}
+
+.stage.calibration::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background-image: radial-gradient(rgba(170, 190, 225, 0.12) 0.65px,
+            transparent 0.65px);
+    background-size: 32px 32px;
+    opacity: 0.22;
+    mask-image: radial-gradient(ellipse at center,
+            black 0%,
+            transparent 85%);
+}
+
+/* ---------- Camera preview ---------- */
+
+.stage.calibration .camera {
+    position: absolute;
+    z-index: 2;
+    right: 30px;
+    bottom: 30px;
+    display: block;
+    width: min(31vw, 370px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    overflow: hidden;
+    border: 1px solid rgba(104, 223, 255, 0.45);
+    border-radius: 19px;
+    background: #050609;
+    box-shadow:
+        0 0 0 1px rgba(131, 111, 255, 0.15),
+        0 0 22px rgba(51, 211, 255, 0.14),
+        0 0 48px rgba(104, 91, 255, 0.10);
+    transform: translateZ(0);
+    transition:
+        opacity 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.stage.calibration .camera--visible {
+    visibility: visible;
+    opacity: 1;
+    animation: gaze-camera-glow 3s ease-in-out infinite;
+}
+
+.stage.calibration .camera--hidden {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+}
+
+/* Animated radiant light around the webcam.
+   The video itself remains unchanged. */
+
+@keyframes gaze-camera-glow {
+
+    0%,
+    100% {
+        border-color: rgba(83, 234, 255, 0.34);
+        box-shadow:
+            0 0 0 1px rgba(157, 131, 255, 0.14),
+            0 0 13px rgba(83, 234, 255, 0.12),
+            0 0 30px rgba(83, 234, 255, 0.08),
+            0 0 55px rgba(128, 93, 255, 0.08);
+    }
+
+    50% {
+        border-color: rgba(157, 131, 255, 0.9);
+        box-shadow:
+            0 0 0 2px rgba(157, 131, 255, 0.20),
+            0 0 18px rgba(83, 234, 255, 0.42),
+            0 0 42px rgba(83, 234, 255, 0.22),
+            0 0 76px rgba(128, 93, 255, 0.19);
+    }
+}
+
+/* ---------- Calibration layout preview ---------- */
+
+.stage.calibration .layout-ghost {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.stage.calibration .layout-ghost__key {
+    position: absolute;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.012);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015);
+}
+
+/* ---------- Calibration target dot ---------- */
+
+.stage.calibration .cal-dot {
+  position: absolute;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.stage.calibration .cal-dot__core {
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px #000, 0 0 18px rgba(255, 255, 255, 0.6);
+}
+
+.stage.calibration .cal-dot--settle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--cyan, #53eaff);
+  border-radius: 50%;
+  animation: settle var(--settle-ms) ease-out forwards;
+}
+
+@keyframes settle {
+  from { transform: scale(3.2); opacity: 0.2; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.stage.calibration .cal-dot__progress {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--cyan, #53eaff);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  opacity: 0;
+}
+
+.stage.calibration .cal-dot__progress circle {
+  fill: none;
+  stroke: inherit;
+  stroke-width: inherit;
+  stroke-dasharray: inherit;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.stage.calibration .cal-dot--collect .cal-dot__progress {
+  opacity: 1;
+}
+
+.stage.calibration .cal-dot--paused {
+  opacity: 0.35;
+}
+
+/* ---------- Calibration HUD ---------- */
+
+.stage.calibration .cal-hud {
+    position: absolute;
+    z-index: 8;
+    left: 50%;
+    display: flex;
+    width: max-content;
+    max-width: calc(100% - 48px);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(9, 10, 14, 0.88);
+    color: #dfe5f5;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    transform: translateX(-50%);
+}
+
+.stage.calibration .cal-hud--top {
+    top: 25px;
+    bottom: auto;
+}
+
+.stage.calibration .cal-hud--bottom {
+    top: auto;
+    bottom: 25px;
+}
+
+.stage.calibration .cal-hud__sep {
+    color: #535766;
+    font-size: 17px;
+}
+
+.stage.calibration kbd {
+    display: inline-flex;
+    min-width: 29px;
+    min-height: 25px;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom-color: rgba(255, 255, 255, 0.27);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---------- Face-position warning ---------- */
+
+.stage.calibration .cal-face-warning {
+    position: absolute;
+    z-index: 9;
+    max-width: min(290px, calc(100vw - 32px));
+    padding: 10px 15px;
+    border: 1px solid rgba(255, 190, 90, 0.28);
+    border-radius: 10px;
+    background: rgba(28, 20, 8, 0.94);
+    color: #ffd28b;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    transform: translateX(-50%);
+}
+
+/* ---------- Dialog overlays ---------- */
+
+.stage.calibration .overlay {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 32px 20px;
+    background: rgba(0, 0, 0, 0.69);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: gaze-overlay-in 0.25s ease both;
+}
+
+.stage.calibration .overlay--dim {
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.stage.calibration .dialog {
+    position: relative;
+    width: min(100%, 580px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 23px;
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(102, 80, 205, 0.10),
+            transparent 46%),
+        linear-gradient(145deg, #101014, #08080a);
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.7),
+        0 0 45px rgba(98, 85, 210, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    scrollbar-color: #343440 #0b0b0e;
+    scrollbar-width: thin;
+    animation: gaze-dialog-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.stage.calibration .dialog::before {
+    position: absolute;
+    top: 0;
+    left: 35px;
+    width: 95px;
+    height: 2px;
+    content: "";
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan), transparent);
+    box-shadow: 0 0 15px rgba(83, 234, 255, 0.2);
+}
+
+.stage.calibration .dialog__title {
+    margin: 0 0 24px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.stage.calibration .dialog p {
+    margin: 14px 0;
+    color: #b0b1bd;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.stage.calibration .dialog--center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 42px 28px;
+    text-align: center;
+}
+
+.stage.calibration .dialog--center p {
+    margin: 0;
+    color: #e1e4f0;
+    font-size: 14px;
+}
+
+/* ---------- Instructions list ---------- */
+
+.stage.calibration .list {
+    margin: 0;
+    padding: 0;
+    color: #c1c3d0;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.stage.calibration .list--numbered {
+    padding-left: 25px;
+    list-style-type: decimal;
+}
+
+.stage.calibration .list--numbered li {
+    padding-left: 7px;
+    margin: 0 0 13px;
+}
+
+.stage.calibration .list--numbered li::marker {
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.stage.calibration .list--numbered li:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Camera / tracking status ---------- */
+
+.stage.calibration .status-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 24px 0 0;
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #bfc2d0;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.stage.calibration .status-line--ok {
+    border-color: rgba(99, 237, 189, 0.18);
+    background: rgba(99, 237, 189, 0.035);
+    color: #8de8c4;
+}
+
+.stage.calibration .status-line--warn {
+    border-color: rgba(255, 195, 100, 0.17);
+    background: rgba(255, 195, 100, 0.035);
+    color: #ffd28b;
+}
+
+.stage.calibration .muted {
+    color: #858796;
+}
+
+.stage.calibration .small {
+    font-size: 11px;
+}
+
+/* ---------- Buttons and toolbar alignment ---------- */
+
+.stage.calibration .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.stage.calibration .toolbar-row--end {
+    justify-content: flex-end;
+}
+
+.stage.calibration .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: #151519;
+    color: #e9eaf1;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stage.calibration .btn:hover:not(:disabled) {
+    border-color: rgba(83, 234, 255, 0.4);
+    background: #202027;
+    box-shadow: 0 0 18px rgba(83, 234, 255, 0.07);
+    transform: translateY(-1px);
+}
+
+.stage.calibration .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+}
+
+.stage.calibration .btn:disabled {
+    border-color: rgba(255, 255, 255, 0.06);
+    background: #111114;
+    color: #666774;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.stage.calibration .btn--primary {
+    border-color: rgba(133, 115, 255, 0.65);
+    background: linear-gradient(110deg, #9b83ff, #7863ec);
+    color: #fff;
+    box-shadow:
+        0 5px 20px rgba(120, 99, 236, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.17);
+}
+
+.stage.calibration .btn--primary:hover:not(:disabled) {
+    border-color: #c3b5ff;
+    background: linear-gradient(110deg, #b0a0ff, #8874ff);
+    box-shadow: 0 8px 28px rgba(120, 99, 236, 0.3);
+}
+
+.stage.calibration .btn--small {
+    min-height: 32px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+/* ---------- Notices and errors ---------- */
+
+.stage.calibration .notice {
+    margin: 15px 0;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.stage.calibration .notice--danger {
+    border-color: rgba(255, 101, 126, 0.25);
+    background: rgba(255, 101, 126, 0.07);
+    color: #ff9dad;
+}
+
+/* ---------- Training spinner ---------- */
+
+.stage.calibration .spinner {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    border: 2px solid rgba(255, 255, 255, 0.09);
+    border-top-color: var(--cyan);
+    border-right-color: var(--purple);
+    border-radius: 50%;
+    box-shadow:
+        0 0 20px rgba(83, 234, 255, 0.08),
+        inset 0 0 14px rgba(157, 131, 255, 0.04);
+    animation: gaze-spinner 0.85s linear infinite;
+}
+
+.stage.calibration .spinner::after {
+    position: absolute;
+    inset: 7px;
+    content: "";
+    border: 1px solid rgba(157, 131, 255, 0.25);
+    border-bottom-color: var(--purple);
+    border-radius: 50%;
+    animation: gaze-spinner 1.5s linear infinite reverse;
+}
+
+.stage.calibration .spinner--inline {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-width: 2px;
+    box-shadow: none;
+    vertical-align: middle;
+}
+
+.stage.calibration .spinner--inline::after {
+    display: none;
+}
+
+@keyframes gaze-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gaze-overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes gaze-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- Tablet layout ---------- */
+
+@media (max-width: 760px) {
+    .stage.calibration .camera {
+        right: 20px;
+        bottom: 20px;
+        width: min(38vw, 290px);
+        border-radius: 15px;
+    }
+
+    .stage.calibration .cal-hud {
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .stage.calibration .cal-hud--top {
+        top: 17px;
+    }
+
+    .stage.calibration .cal-hud--bottom {
+        bottom: 17px;
+    }
+
+    .stage.calibration .dialog {
+        width: min(100%, 540px);
+        padding: 30px 26px;
+        border-radius: 20px;
+    }
+
+    .stage.calibration .dialog::before {
+        left: 26px;
+    }
+}
+
+/* ---------- Mobile layout ---------- */
+
+@media (max-width: 520px) {
+    .stage.calibration::after {
+        background-size: 25px 25px;
+        opacity: 0.15;
+    }
+
+    .stage.calibration .camera {
+        right: 14px;
+        bottom: 14px;
+        width: min(43vw, 190px);
+        border-radius: 12px;
+    }
+
+
+    .stage.calibration .cal-hud {
+        width: max-content;
+        max-width: calc(100% - 24px);
+        gap: 6px;
+        padding: 9px 10px;
+        border-radius: 11px;
+        font-size: 10px;
+    }
+
+    .stage.calibration .cal-hud--top {
+        top: 12px;
+    }
+
+    .stage.calibration .cal-hud--bottom {
+        bottom: 12px;
+    }
+
+    .stage.calibration .cal-hud__sep {
+        font-size: 13px;
+    }
+
+    .stage.calibration .cal-hud kbd {
+        min-width: 24px;
+        min-height: 22px;
+        padding: 2px 5px;
+        font-size: 10px;
+    }
+
+    .stage.calibration .btn--small {
+        min-height: 28px;
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+
+    .stage.calibration .overlay {
+        align-items: center;
+        padding: 16px 12px;
+    }
+
+    .stage.calibration .dialog {
+        width: 100%;
+        max-height: calc(100dvh - 32px);
+        padding: 27px 20px 21px;
+        border-radius: 17px;
+    }
+
+    .stage.calibration .dialog::before {
+        left: 20px;
+        width: 75px;
+    }
+
+    .stage.calibration .dialog__title {
+        margin-bottom: 20px;
+        font-size: 28px;
+        letter-spacing: -0.8px;
+    }
+
+    .stage.calibration .list {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .stage.calibration .list--numbered {
+        padding-left: 21px;
+    }
+
+    .stage.calibration .list--numbered li {
+        padding-left: 4px;
+        margin-bottom: 11px;
+    }
+
+    .stage.calibration .dialog p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .stage.calibration .status-line {
+        margin-top: 20px;
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .stage.calibration .toolbar-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        margin-top: 20px;
+    }
+
+    .stage.calibration .toolbar-row--end {
+        justify-content: stretch;
+    }
+
+    .stage.calibration .toolbar-row .btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .stage.calibration .dialog--center {
+        padding: 34px 20px;
+    }
+
+    .stage.calibration .spinner {
+        width: 42px;
+        height: 42px;
+    }
+
+    .stage.calibration .cal-face-warning {
+        max-width: calc(100vw - 28px);
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+}
+
+/* ---------- Short landscape displays ---------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .stage.calibration .dialog {
+        max-height: calc(100dvh - 24px);
+        padding: 22px 25px;
+    }
+
+    .stage.calibration .dialog__title {
+        margin-bottom: 15px;
+        font-size: 25px;
+    }
+
+    .stage.calibration .list--numbered li {
+        margin-bottom: 6px;
+    }
+
+    .stage.calibration .status-line {
+        margin-top: 14px;
+        padding: 9px 12px;
+    }
+
+    .stage.calibration .toolbar-row {
+        margin-top: 14px;
+    }
+
+    .stage.calibration .camera {
+        right: 14px;
+        bottom: 14px;
+        width: 190px;
+    }
+}
+
+/* ---------- Reduced-motion accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stage.calibration *,
+    .stage.calibration *::before,
+    .stage.calibration *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
